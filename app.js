@@ -1,5 +1,9 @@
 (() => {
   const STUDIOS = {
+    elliptica: {
+      title: 'Elliptica — Birch & Swinnerton-Dyer Studio',
+      url: 'https://gemini-freedom-test-2-5-flash.github.io/elliptica/'
+    },
     stalacpipe: {
       title: 'Stalacpipe — Cavern Lithophone & Acoustic Ray Studio',
       url: 'https://gemini-freedom-test-2-5-flash.github.io/stalacpipe/'
@@ -90,6 +94,7 @@
     toggleBtn.textContent = running ? 'Pause Previews' : 'Resume Previews';
   });
 
+  const cvElliptica = document.getElementById('cv-elliptica').getContext('2d');
   const cvStalac = document.getElementById('cv-stalacpipe').getContext('2d');
   const cvChroma = document.getElementById('cv-chromalzw').getContext('2d');
   const cvLoom = document.getElementById('cv-silicon-loom').getContext('2d');
@@ -373,11 +378,145 @@
     ctx.fill();
   }
 
+  function drawElliptica(t) {
+    const ctx = cvElliptica;
+    const w = 520, h = 260;
+    ctx.fillStyle = '#080d18';
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle coordinate grid on left plane
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+    ctx.lineWidth = 1;
+    for (let x = 20; x <= 310; x += 29) {
+      ctx.beginPath(); ctx.moveTo(x, 16); ctx.lineTo(x, 244); ctx.stroke();
+    }
+    for (let y = 26; y <= 234; y += 26) {
+      ctx.beginPath(); ctx.moveTo(16, y); ctx.lineTo(312, y); ctx.stroke();
+    }
+
+    const ox = 150, oy = 130, sx = 50, sy = 42;
+    const toPx = (x, y) => [ox + x * sx, oy - y * sy];
+    const f = (x) => x * x * x - 3 * x + 1;
+
+    // Axes
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+    ctx.beginPath();
+    ctx.moveTo(16, oy); ctx.lineTo(312, oy);
+    ctx.moveTo(ox, 16); ctx.lineTo(ox, 244);
+    ctx.stroke();
+
+    // Plot elliptic curve y^2 = x^3 - 3x + 1
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+    ctx.shadowBlur = 8;
+    for (const sign of [1, -1]) {
+      let drawing = false;
+      ctx.beginPath();
+      for (let x = -2.3; x <= 2.95; x += 0.025) {
+        const v = f(x);
+        if (v >= 0) {
+          const [px, py] = toPx(x, sign * Math.sqrt(v));
+          if (py >= 14 && py <= 246) {
+            if (!drawing) { ctx.moveTo(px, py); drawing = true; }
+            else { ctx.lineTo(px, py); }
+          } else { drawing = false; }
+        } else {
+          drawing = false;
+        }
+      }
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+
+    // Animated chord-and-tangent points P, Q -> R -> P+Q
+    const xP = -0.76 + 0.82 * Math.cos(t * 0.75);
+    const yP = Math.sqrt(Math.max(0.01, f(xP)));
+    const xQ = 1.84 + 0.24 * Math.sin(t * 0.52);
+    const yQ = Math.sqrt(Math.max(0.01, f(xQ)));
+    const m = (yQ - yP) / (xQ - xP);
+    const xR = m * m - xP - xQ;
+    const yR = m * (xR - xP) + yP;
+
+    const [pxP, pyP] = toPx(xP, yP);
+    const [pxQ, pyQ] = toPx(xQ, yQ);
+    const [pxR, pyR] = toPx(xR, yR);
+    const [pxS, pyS] = toPx(xR, -yR);
+
+    // Extended secant line
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.78)';
+    ctx.lineWidth = 1.5;
+    const [lx1, ly1] = toPx(-2.4, m * (-2.4 - xP) + yP);
+    const [lx2, ly2] = toPx(2.8, m * (2.8 - xP) + yP);
+    ctx.beginPath(); ctx.moveTo(lx1, ly1); ctx.lineTo(lx2, ly2); ctx.stroke();
+
+    // Reflection dashed line R -> P+Q
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.75)';
+    ctx.beginPath(); ctx.moveTo(pxR, pyR); ctx.lineTo(pxS, pyS); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const dot = (px, py, col, r) => {
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+    };
+    dot(pxP, pyP, '#38bdf8', 4.5);
+    dot(pxQ, pyQ, '#a78bfa', 4.5);
+    dot(pxR, pyR, '#f59e0b', 4);
+    dot(pxS, pyS, '#34d399', 5.2);
+
+    // Right top: BSD Euler product rank-slope mini chart
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)';
+    ctx.lineWidth = 1;
+    ctx.fillRect(326, 20, 178, 102);
+    ctx.strokeRect(326, 20, 178, 102);
+
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    const prog = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 0.8));
+    for (let i = 0; i <= 24; i++) {
+      const u = (i / 24) * prog;
+      const gx = 338 + u * 154;
+      const gy = 110 - u * 72 + Math.sin(i * 1.4 + t * 2) * 3.2;
+      if (i === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+    }
+    ctx.stroke();
+
+    // Right bottom: Sato-Tate Frobenius histogram + semicircle
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.strokeStyle = 'rgba(244, 114, 182, 0.22)';
+    ctx.fillRect(326, 134, 178, 106);
+    ctx.strokeRect(326, 134, 178, 106);
+
+    const bins = 14;
+    for (let i = 0; i < bins; i++) {
+      const u = ((i + 0.5) / bins) * 2 - 1;
+      const semi = Math.sqrt(Math.max(0, 1 - u * u));
+      const jitter = 0.82 + 0.24 * Math.sin(i * 2.1 + t * 1.6);
+      const bh = Math.min(78, semi * 68 * jitter);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.fillRect(336 + i * 11.4, 230 - bh, 8.5, bh);
+    }
+    ctx.strokeStyle = '#f472b6';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const u = (i / 40) * 2 - 1;
+      const sx2 = 336 + (i / 40) * 157;
+      const sy2 = 230 - Math.sqrt(Math.max(0, 1 - u * u)) * 68;
+      if (i === 0) ctx.moveTo(sx2, sy2); else ctx.lineTo(sx2, sy2);
+    }
+    ctx.stroke();
+  }
+
   let start = null;
   function frame(now) {
     if (start === null) start = now;
     if (running) {
       const t = Math.max(0, (now - start) / 1000);
+      drawElliptica(t);
       drawStalac(t);
       drawChroma(t);
       drawLoom(t);

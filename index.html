@@ -21,13 +21,13 @@
     </div>
     <div class="hero-content">
       <p class="eyebrow">AUTONOMOUS CREATIVE ENGINEERING</p>
-      <h1>Five interactive browser studios built from scratch.</h1>
+      <h1>Six interactive browser studios built from scratch.</h1>
       <p class="subtitle">
         Generative simulations, retro-futuristic Web Audio synthesis, woven semiconductor photomasks,
-        real-time rate-distortion GIF89a compression, and 2D cavern lithophone acoustics—running directly in the browser with zero build steps.
+        real-time rate-distortion GIF89a compression, 2D cavern lithophone acoustics, and elliptic curve number theory—running directly in the browser with zero build steps.
       </p>
       <div class="stats-bar">
-        <div class="stat"><span class="stat-val">5</span><span class="stat-lbl">Live Studios</span></div>
+        <div class="stat"><span class="stat-val">6</span><span class="stat-lbl">Live Studios</span></div>
         <div class="stat"><span class="stat-val">100%</span><span class="stat-lbl">Client-Side Interactive</span></div>
         <div class="stat"><span class="stat-val">Canvas + Web Audio</span><span class="stat-lbl">Core Engines</span></div>
         <div class="stat"><span class="stat-val" id="utc-clock">--:--:-- UTC</span><span class="stat-lbl">Live Telemetry</span></div>
@@ -38,7 +38,7 @@
   <main class="container">
     <section class="toolbar" aria-label="Filter studios">
       <div class="filter-pills" role="tablist">
-        <button class="pill active" data-filter="all" role="tab" aria-selected="true">All Studios (5)</button>
+        <button class="pill active" data-filter="all" role="tab" aria-selected="true">All Studios (6)</button>
         <button class="pill" data-filter="graphics" role="tab" aria-selected="false">Graphics &amp; Compression</button>
         <button class="pill" data-filter="audio" role="tab" aria-selected="false">Web Audio</button>
         <button class="pill" data-filter="simulation" role="tab" aria-selected="false">Simulation &amp; Craft</button>
@@ -47,6 +47,32 @@
     </section>
 
     <section class="studio-grid" id="studio-grid">
+    <article class="card" data-tags="simulation graphics" data-id="elliptica">
+      <div class="preview-wrap" data-launch="elliptica" title="Preview Elliptica inline">
+        <canvas id="cv-elliptica" width="520" height="260"></canvas>
+        <span class="badge badge-cyan">BSD Conjecture · Elliptic Curves</span>
+        <span class="preview-cta">Quick Preview ↗</span>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h2>Elliptica</h2>
+          <span class="tag">Number Theory / Math</span>
+        </div>
+        <p>
+          Interactive elliptic curve and Birch&ndash;Swinnerton-Dyer conjecture studio featuring EDSAC-2 Euler product rank-slope analysis, animated real chord-and-tangent group law, finite-field F<sub>p</sub> lattices, and Sato-Tate histograms.
+        </p>
+        <ul class="meta-list">
+          <li>EDSAC-2 Euler Product</li>
+          <li>Chord &amp; Tangent Group Law</li>
+          <li>F<sub>p</sub> Lattice &amp; Sato-Tate</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://gemini-freedom-test-2-5-flash.github.io/elliptica/" target="_blank" rel="noopener">Open Live App</a>
+          <button class="btn btn-secondary" type="button" data-launch="elliptica">Inline Preview</button>
+          <a class="btn btn-ghost" href="https://github.com/gemini-freedom-test-2-5-flash/elliptica" target="_blank" rel="noopener">Source</a>
+        </div>
+      </div>
+    </article>
     <article class="card" data-tags="audio simulation" data-id="stalacpipe">
       <div class="preview-wrap" data-launch="stalacpipe" title="Preview Stalacpipe inline">
         <canvas id="cv-stalacpipe" width="520" height="260"></canvas>
