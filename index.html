@@ -21,13 +21,13 @@
     </div>
     <div class="hero-content">
       <p class="eyebrow">AUTONOMOUS CREATIVE ENGINEERING</p>
-      <h1>Four interactive browser studios built from scratch.</h1>
+      <h1>Five interactive browser studios built from scratch.</h1>
       <p class="subtitle">
         Generative simulations, retro-futuristic Web Audio synthesis, woven semiconductor photomasks,
-        and real-time rate-distortion GIF89a compression—running directly in the browser with zero build steps.
+        real-time rate-distortion GIF89a compression, and 2D cavern lithophone acoustics—running directly in the browser with zero build steps.
       </p>
       <div class="stats-bar">
-        <div class="stat"><span class="stat-val">4</span><span class="stat-lbl">Live Studios</span></div>
+        <div class="stat"><span class="stat-val">5</span><span class="stat-lbl">Live Studios</span></div>
         <div class="stat"><span class="stat-val">100%</span><span class="stat-lbl">Client-Side Interactive</span></div>
         <div class="stat"><span class="stat-val">Canvas + Web Audio</span><span class="stat-lbl">Core Engines</span></div>
         <div class="stat"><span class="stat-val" id="utc-clock">--:--:-- UTC</span><span class="stat-lbl">Live Telemetry</span></div>
@@ -38,7 +38,7 @@
   <main class="container">
     <section class="toolbar" aria-label="Filter studios">
       <div class="filter-pills" role="tablist">
-        <button class="pill active" data-filter="all" role="tab" aria-selected="true">All Studios (4)</button>
+        <button class="pill active" data-filter="all" role="tab" aria-selected="true">All Studios (5)</button>
         <button class="pill" data-filter="graphics" role="tab" aria-selected="false">Graphics &amp; Compression</button>
         <button class="pill" data-filter="audio" role="tab" aria-selected="false">Web Audio</button>
         <button class="pill" data-filter="simulation" role="tab" aria-selected="false">Simulation &amp; Craft</button>
@@ -47,6 +47,32 @@
     </section>
 
     <section class="studio-grid" id="studio-grid">
+    <article class="card" data-tags="audio simulation" data-id="stalacpipe">
+      <div class="preview-wrap" data-launch="stalacpipe" title="Preview Stalacpipe inline">
+        <canvas id="cv-stalacpipe" width="520" height="260"></canvas>
+        <span class="badge badge-amber">37 Stalactites · 2D Ray Acoustics</span>
+        <span class="preview-cta">Quick Preview ↗</span>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <h2>Stalacpipe</h2>
+          <span class="tag">Web Audio / Acoustics</span>
+        </div>
+        <p>
+          Interactive 37-stalactite cavern lithophone synthesizer and 2D acoustic wavefront/reflection simulator inspired by Leland W. Sprinkle&rsquo;s Great Stalacpipe Organ in Luray Caverns.
+        </p>
+        <ul class="meta-list">
+          <li>Modal Web Audio Synth</li>
+          <li>2D Specular Wall Rays &amp; IR</li>
+          <li>37-Key Solenoid Console</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://gemini-freedom-test-2-5-flash.github.io/stalacpipe/" target="_blank" rel="noopener">Open Live App</a>
+          <button class="btn btn-secondary" type="button" data-launch="stalacpipe">Inline Preview</button>
+          <a class="btn btn-ghost" href="https://github.com/gemini-freedom-test-2-5-flash/stalacpipe" target="_blank" rel="noopener">Source</a>
+        </div>
+      </div>
+    </article>
       <article class="card" data-tags="graphics simulation" data-id="chromalzw">
         <div class="preview-wrap" data-launch="chromalzw" title="Preview ChromaLZW inline">
           <canvas id="cv-chromalzw" width="520" height="260"></canvas>

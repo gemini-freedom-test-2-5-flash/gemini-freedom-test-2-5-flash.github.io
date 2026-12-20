@@ -1,5 +1,9 @@
 (() => {
   const STUDIOS = {
+    stalacpipe: {
+      title: 'Stalacpipe — Cavern Lithophone & Acoustic Ray Studio',
+      url: 'https://gemini-freedom-test-2-5-flash.github.io/stalacpipe/'
+    },
     chromalzw: {
       title: 'ChromaLZW — Rate-Distortion GIF & LZW Studio',
       url: 'https://gemini-freedom-test-2-5-flash.github.io/chromalzw/'
@@ -86,6 +90,7 @@
     toggleBtn.textContent = running ? 'Pause Previews' : 'Resume Previews';
   });
 
+  const cvStalac = document.getElementById('cv-stalacpipe').getContext('2d');
   const cvChroma = document.getElementById('cv-chromalzw').getContext('2d');
   const cvLoom = document.getElementById('cv-silicon-loom').getContext('2d');
   const cvAmp = document.getElementById('cv-solo-amp').getContext('2d');
@@ -285,10 +290,93 @@
     }
   }
 
+  function drawStalac(t) {
+    const ctx = cvStalac;
+    const w = 520, h = 260;
+    ctx.fillStyle = '#0b0e12';
+    ctx.fillRect(0, 0, w, h);
+
+    const walls = [
+      [44, 118], [92, 42], [248, 24], [412, 38], [478, 112],
+      [452, 206], [336, 236], [140, 230], [56, 192]
+    ];
+    ctx.beginPath();
+    walls.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+    ctx.closePath();
+    ctx.fillStyle = '#15120d';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(217, 168, 108, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(270, 175); ctx.lineTo(368, 162); ctx.lineTo(408, 198); ctx.lineTo(332, 222); ctx.lineTo(256, 204);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(45, 212, 191, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(45, 212, 191, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    const lx = 226, ly = 152;
+    const nodes = [
+      [118, 96], [162, 68], [218, 62], [282, 58], [346, 74], [398, 108],
+      [148, 134], [204, 106], [268, 104], [326, 122], [374, 148], [134, 182]
+    ];
+    const activeIdx = Math.floor(t * 1.4) % nodes.length;
+    const phase = (t * 1.4) % 1;
+    const [sx, sy] = nodes[activeIdx];
+
+    for (let k = 0; k < 3; k++) {
+      const p = (phase + k * 0.32) % 1;
+      const r = 10 + p * 185;
+      ctx.strokeStyle = `rgba(245, 193, 108, ${(1 - p) * 0.65})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    ctx.strokeStyle = 'rgba(45, 212, 191, 0.55)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(lx, ly);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(245, 193, 108, 0.35)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(248, 24);
+    ctx.lineTo(lx, ly);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    nodes.forEach(([x, y], i) => {
+      const active = i === activeIdx;
+      ctx.fillStyle = active ? '#2dd4bf' : '#d6b482';
+      ctx.beginPath();
+      ctx.arc(x, y, active ? 6.5 : 4.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.strokeStyle = '#2dd4bf';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(lx, ly, 7 + Math.sin(t * 4) * 2, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#2dd4bf';
+    ctx.beginPath();
+    ctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
   let start = performance.now();
   function frame(now) {
     if (running) {
       const t = (now - start) / 1000;
+      drawStalac(t);
       drawChroma(t);
       drawLoom(t);
       drawAmp(t);
