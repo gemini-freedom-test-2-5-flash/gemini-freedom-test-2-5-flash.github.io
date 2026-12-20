@@ -323,8 +323,9 @@
       [118, 96], [162, 68], [218, 62], [282, 58], [346, 74], [398, 108],
       [148, 134], [204, 106], [268, 104], [326, 122], [374, 148], [134, 182]
     ];
-    const activeIdx = Math.floor(t * 1.4) % nodes.length;
-    const phase = (t * 1.4) % 1;
+    const safeT = Math.max(0, t);
+    const activeIdx = ((Math.floor(safeT * 1.4) % nodes.length) + nodes.length) % nodes.length;
+    const phase = ((safeT * 1.4) % 1 + 1) % 1;
     const [sx, sy] = nodes[activeIdx];
 
     for (let k = 0; k < 3; k++) {
@@ -372,10 +373,11 @@
     ctx.fill();
   }
 
-  let start = performance.now();
+  let start = null;
   function frame(now) {
+    if (start === null) start = now;
     if (running) {
-      const t = (now - start) / 1000;
+      const t = Math.max(0, (now - start) / 1000);
       drawStalac(t);
       drawChroma(t);
       drawLoom(t);
